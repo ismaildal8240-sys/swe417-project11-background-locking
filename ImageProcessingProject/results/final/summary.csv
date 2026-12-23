@@ -1,0 +1,35 @@
+set,method,videos,precision,recall,f1,mean_video_f1,mean_auc
+dev,Reference: every frame forged,6,0.3531,1.0,0.5219,0.4993,0.5
+dev,Baseline: Wang & Farid 2007 (published),6,0.0,0.0,0.0,0.0,0.5
+dev,Baseline: Wang & Farid 2007 (tuned),6,0.437,0.8929,0.5869,0.5672,0.5248
+dev,Baseline: Hsu et al. 2008,6,0.3948,0.9838,0.5634,0.5577,0.3704
+dev,Baseline: Huang et al. 2011,6,0.5681,0.4245,0.4859,0.4544,0.6401
+dev,Method 1: grain,6,0.9467,0.5499,0.6957,0.6365,0.7204
+dev,Method 2: codec,6,0.6732,0.5383,0.5983,0.5786,0.7155
+dev,Method 3: light,6,0.8611,0.823,0.8416,0.8046,0.9001
+dev,Repetition,6,0.9308,0.5711,0.7079,0.4735,0.8393
+dev,Fusion (ours),6,0.9956,0.9929,0.9942,0.9924,1.0
+dev,"Fusion, no verification",6,0.9956,0.9929,0.9942,0.9924,1.0
+dev,Fusion without rep,6,0.8507,0.9779,0.9098,0.9415,0.9575
+dev,Fusion without grain,6,0.8762,0.8708,0.8735,0.8126,0.9308
+dev,Fusion without light,6,0.9894,0.9947,0.9921,0.991,1.0
+dev,Fusion without codec,6,0.9964,0.9912,0.9938,0.9926,1.0
+dev,Fusion without jump,6,0.992,0.9841,0.988,0.9841,0.9999
+dev,Fusion without still,6,0.9799,0.9947,0.9873,0.9886,1.0
+test,Reference: every frame forged,20,0.3827,1.0,0.5535,0.5152,0.5
+test,Baseline: Wang & Farid 2007 (published),20,0.0,0.0,0.0,0.0,0.4329
+test,Baseline: Wang & Farid 2007 (tuned),20,0.398,0.8734,0.5468,0.5365,0.7012
+test,Baseline: Hsu et al. 2008,20,0.3729,0.9253,0.5316,0.4636,0.5836
+test,Baseline: Huang et al. 2011,20,0.6717,0.6535,0.6625,0.5698,0.689
+test,Method 1: grain,20,0.6018,0.3558,0.4472,0.5514,0.6736
+test,Method 2: codec,20,0.5589,0.4086,0.472,0.6014,0.7313
+test,Method 3: light,20,0.8991,0.6969,0.7852,0.6831,0.8601
+test,Repetition,20,0.9561,0.6008,0.7379,0.5606,0.8594
+test,Fusion (ours),20,0.9456,0.9216,0.9335,0.8683,0.9958
+test,"Fusion, no verification",20,0.8949,0.9917,0.9408,0.9329,0.9958
+test,Fusion without rep,20,0.7782,0.9899,0.8714,0.891,0.9887
+test,Fusion without grain,20,0.8627,0.9916,0.9226,0.9156,0.9956
+test,Fusion without light,20,0.9791,0.9743,0.9766,0.9697,0.999
+test,Fusion without codec,20,0.8484,0.9917,0.9145,0.9131,0.9955
+test,Fusion without jump,20,0.8888,0.9843,0.9341,0.9223,0.9616
+test,Fusion without still,20,0.9287,0.9916,0.9591,0.9465,0.9978

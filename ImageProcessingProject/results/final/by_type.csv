@@ -1,0 +1,86 @@
+type,method,videos,precision,recall,f1,mean_video_f1,mean_auc
+freeze + synthetic noise,Reference: every frame forged,6,0.3079,1.0,0.4708,0.4624,0.5
+freeze + synthetic noise,Baseline: Wang & Farid 2007 (published),6,0.0,0.0,0.0,0.0,0.4224
+freeze + synthetic noise,Baseline: Wang & Farid 2007 (tuned),6,0.3354,0.8259,0.4771,0.558,0.7562
+freeze + synthetic noise,Baseline: Hsu et al. 2008,6,0.2766,0.8578,0.4183,0.3784,0.6356
+freeze + synthetic noise,Baseline: Huang et al. 2011,6,0.7289,0.7303,0.7296,0.7744,0.8187
+freeze + synthetic noise,Method 1: grain,6,1.0,0.9662,0.9828,0.9787,0.9996
+freeze + synthetic noise,Method 2: codec,6,0.8991,0.9914,0.943,0.943,0.9823
+freeze + synthetic noise,Method 3: light,6,0.8405,0.8696,0.8548,0.8739,0.8834
+freeze + synthetic noise,Repetition,6,0.3722,0.0699,0.1177,0.0704,0.5643
+freeze + synthetic noise,Fusion (ours),6,0.9877,0.9952,0.9915,0.9895,0.9999
+freeze + synthetic noise,"Fusion, no verification",6,0.9877,0.9952,0.9915,0.9895,0.9999
+freeze + synthetic noise,Fusion without rep,6,0.9919,0.9924,0.9922,0.9908,0.9999
+freeze + synthetic noise,Fusion without grain,6,0.8598,0.9952,0.9226,0.944,0.9995
+freeze + synthetic noise,Fusion without light,6,0.9896,0.9929,0.9912,0.99,0.9999
+freeze + synthetic noise,Fusion without codec,6,0.9877,0.9952,0.9915,0.9895,0.9999
+freeze + synthetic noise,Fusion without jump,6,0.9905,0.9895,0.99,0.9885,0.9998
+freeze + synthetic noise,Fusion without still,6,0.9919,0.9952,0.9936,0.9919,0.9999
+loop,Reference: every frame forged,2,0.2607,1.0,0.4136,0.3825,0.5
+loop,Baseline: Wang & Farid 2007 (published),2,0.0,0.0,0.0,0.0,0.5
+loop,Baseline: Wang & Farid 2007 (tuned),2,0.1949,0.4741,0.2762,0.1468,0.3115
+loop,Baseline: Hsu et al. 2008,2,0.2605,0.9977,0.4131,0.3822,0.518
+loop,Baseline: Huang et al. 2011,2,0.0,0.0,0.0,0.0,0.3505
+loop,Method 1: grain,2,0.2835,0.3288,0.3045,0.3519,0.5894
+loop,Method 2: codec,2,0.3659,0.2995,0.3294,0.3413,0.6555
+loop,Method 3: light,2,1.0,0.6318,0.7743,0.77,0.9265
+loop,Repetition,2,0.9953,0.9471,0.9706,0.9701,0.9998
+loop,Fusion (ours),2,0.0,0.0,0.0,0.0,0.974
+loop,"Fusion, no verification",2,0.5248,1.0,0.6884,0.6457,0.974
+loop,Fusion without rep,2,0.4666,0.9899,0.6342,0.607,0.953
+loop,Fusion without grain,2,0.4684,1.0,0.6379,0.6109,0.9737
+loop,Fusion without light,2,0.872,0.7365,0.7985,0.7958,0.9916
+loop,Fusion without codec,2,0.4684,1.0,0.6379,0.6109,0.9735
+loop,Fusion without jump,2,0.5148,1.0,0.6797,0.6388,0.9252
+loop,Fusion without still,2,0.7577,0.9932,0.8596,0.7782,0.9943
+loop + synthetic noise,Reference: every frame forged,4,0.4679,1.0,0.6375,0.6163,0.5
+loop + synthetic noise,Baseline: Wang & Farid 2007 (published),4,0.0,0.0,0.0,0.0,0.3862
+loop + synthetic noise,Baseline: Wang & Farid 2007 (tuned),4,0.4793,0.9981,0.6476,0.6326,0.9354
+loop + synthetic noise,Baseline: Hsu et al. 2008,4,0.47,0.9981,0.6391,0.6186,0.6521
+loop + synthetic noise,Baseline: Huang et al. 2011,4,0.7991,0.9444,0.8657,0.7669,0.8464
+loop + synthetic noise,Method 1: grain,4,0.2194,0.0702,0.1063,0.1128,0.2589
+loop + synthetic noise,Method 2: codec,4,0.3473,0.1835,0.2402,0.3926,0.5319
+loop + synthetic noise,Method 3: light,4,0.9463,0.9373,0.9418,0.7448,0.8292
+loop + synthetic noise,Repetition,4,0.9679,0.5009,0.6601,0.494,0.9684
+loop + synthetic noise,Fusion (ours),4,0.967,0.9979,0.9822,0.9869,0.9998
+loop + synthetic noise,"Fusion, no verification",4,0.967,0.9979,0.9822,0.9869,0.9998
+loop + synthetic noise,Fusion without rep,4,0.7149,0.9973,0.8328,0.7968,0.9753
+loop + synthetic noise,Fusion without grain,4,0.967,0.9979,0.9822,0.9869,0.9998
+loop + synthetic noise,Fusion without light,4,0.9777,0.9992,0.9884,0.9914,0.9999
+loop + synthetic noise,Fusion without codec,4,0.8753,0.9983,0.9327,0.9056,0.9987
+loop + synthetic noise,Fusion without jump,4,0.979,0.9916,0.9853,0.9753,0.9992
+loop + synthetic noise,Fusion without still,4,0.9642,0.9989,0.9812,0.9859,0.9998
+pure freeze,Reference: every frame forged,3,0.3107,1.0,0.4741,0.4831,0.5
+pure freeze,Baseline: Wang & Farid 2007 (published),3,0.0,0.0,0.0,0.0,0.3599
+pure freeze,Baseline: Wang & Farid 2007 (tuned),3,0.273,0.6277,0.3805,0.4554,0.4469
+pure freeze,Baseline: Hsu et al. 2008,3,0.232,0.639,0.3405,0.3229,0.6668
+pure freeze,Baseline: Huang et al. 2011,3,0.4388,0.591,0.5037,0.5103,0.5191
+pure freeze,Method 1: grain,3,0.7152,0.967,0.8223,0.8724,0.98
+pure freeze,Method 2: codec,3,0.6218,0.6367,0.6292,0.6761,0.7169
+pure freeze,Method 3: light,3,0.5284,0.3071,0.3884,0.4742,0.6072
+pure freeze,Repetition,3,0.993,0.9618,0.9772,0.9784,0.9998
+pure freeze,Fusion (ours),3,1.0,0.9461,0.9723,0.9757,0.9997
+pure freeze,"Fusion, no verification",3,1.0,0.9461,0.9723,0.9757,0.9997
+pure freeze,Fusion without rep,3,1.0,0.9461,0.9723,0.9757,0.9997
+pure freeze,Fusion without grain,3,1.0,0.9461,0.9723,0.9757,0.9997
+pure freeze,Fusion without light,3,0.9953,0.9506,0.9724,0.9759,0.9997
+pure freeze,Fusion without codec,3,1.0,0.9461,0.9723,0.9757,0.9997
+pure freeze,Fusion without jump,3,0.9954,0.9775,0.9864,0.9858,0.9999
+pure freeze,Fusion without still,3,1.0,0.9461,0.9723,0.9757,0.9997
+real noise,Reference: every frame forged,5,0.4209,1.0,0.5925,0.5701,0.5
+real noise,Baseline: Wang & Farid 2007 (published),5,0.0,0.0,0.0,0.0,0.5
+real noise,Baseline: Wang & Farid 2007 (tuned),5,0.438,0.9154,0.5925,0.6384,0.7564
+real noise,Baseline: Hsu et al. 2008,5,0.4397,0.9508,0.6013,0.5587,0.4426
+real noise,Baseline: Huang et al. 2011,5,0.6071,0.3256,0.4239,0.4303,0.6447
+real noise,Method 1: grain,5,0.5532,0.1689,0.2588,0.2768,0.4638
+real noise,Method 2: codec,5,0.487,0.3263,0.3908,0.4178,0.6287
+real noise,Method 3: light,5,1.0,0.3616,0.5312,0.4955,0.9819
+real noise,Repetition,5,0.9996,0.8739,0.9325,0.7877,0.986
+real noise,Fusion (ours),5,0.8689,0.9961,0.9282,0.9108,0.9939
+real noise,"Fusion, no verification",5,0.8689,0.9961,0.9282,0.9108,0.9939
+real noise,Fusion without rep,5,0.868,0.9945,0.927,0.9093,0.9939
+real noise,Fusion without grain,5,0.8676,0.9955,0.9272,0.9101,0.9939
+real noise,Fusion without light,5,0.9933,0.9977,0.9955,0.9938,0.9998
+real noise,Fusion without codec,5,0.8691,0.9955,0.928,0.9107,0.9939
+real noise,Fusion without jump,5,0.8368,0.9669,0.8971,0.8755,0.8774
+real noise,Fusion without still,5,0.868,0.9961,0.9276,0.9104,0.9939

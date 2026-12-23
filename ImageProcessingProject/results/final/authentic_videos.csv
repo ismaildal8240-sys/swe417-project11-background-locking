@@ -1,0 +1,23 @@
+set,method,videos,videos_with_false_alarm,forged_videos_missed,false_frames_pct
+dev,Reference: every frame forged,6,6,0,100.0
+dev,Baseline: Wang & Farid 2007 (published),6,0,6,0.0
+dev,Baseline: Wang & Farid 2007 (tuned),6,5,0,59.7812
+dev,Baseline: Hsu et al. 2008,6,6,0,89.1771
+dev,Baseline: Huang et al. 2011,6,6,0,13.4896
+dev,Method 1: grain,6,4,1,10.5104
+dev,Method 2: codec,6,6,0,13.2812
+dev,Method 3: light,6,5,0,10.2396
+dev,Repetition,6,4,3,16.7188
+dev,Fusion (ours),6,0,0,0.0
+dev,"Fusion, no verification",6,6,0,18.5938
+test,Reference: every frame forged,20,20,0,100.0
+test,Baseline: Wang & Farid 2007 (published),20,2,20,0.3747
+test,Baseline: Wang & Farid 2007 (tuned),20,17,1,64.2674
+test,Baseline: Hsu et al. 2008,20,18,0,89.3059
+test,Baseline: Huang et al. 2011,20,20,0,15.3567
+test,Method 1: grain,20,20,4,14.7403
+test,Method 2: codec,20,16,1,13.8851
+test,Method 3: light,20,18,2,17.4297
+test,Repetition,20,17,6,9.4824
+test,Fusion (ours),20,2,2,1.9914
+test,"Fusion, no verification",20,20,0,20.95

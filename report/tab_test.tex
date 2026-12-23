@@ -1,0 +1,16 @@
+\begin{tabular}{lcccccc}\toprule Method & P & R & F1 & Mean F1 & AUC & False alarms \\ \midrule
+Wang \& Farid \cite{wangfarid}, published settings & 0.000 & 0.000 & 0.000 & 0.000 & 0.433 & 2/20 \\
+Wang \& Farid \cite{wangfarid}, tuned & 0.398 & 0.873 & 0.547 & 0.536 & 0.701 & 17/20 \\
+Hsu et al.\ \cite{hsu} & 0.373 & 0.925 & 0.532 & 0.464 & 0.584 & 18/20 \\
+Huang et al.\ \cite{huang} & 0.672 & 0.653 & 0.662 & 0.570 & 0.689 & 20/20 \\
+\midrule
+Reference: every frame forged & 0.383 & 1.000 & 0.553 & 0.515 & 0.500 & 20/20 \\
+\midrule
+Method 1: grain & 0.602 & 0.356 & 0.447 & 0.551 & 0.674 & 20/20 \\
+Method 2: codec & 0.559 & 0.409 & 0.472 & 0.601 & 0.731 & 16/20 \\
+Method 3: light & 0.899 & 0.697 & 0.785 & 0.683 & 0.860 & 18/20 \\
+Repetition & 0.956 & 0.601 & 0.738 & 0.561 & 0.859 & 17/20 \\
+\midrule
+Fusion without verification & 0.895 & 0.992 & 0.941 & 0.933 & 0.996 & 20/20 \\
+\textbf{Fusion (proposed)} & \textbf{0.946} & \textbf{0.922} & \textbf{0.933} & \textbf{0.868} & \textbf{0.996} & 2/20 \\
+\bottomrule\end{tabular}

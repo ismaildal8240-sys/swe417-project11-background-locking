@@ -1,0 +1,27 @@
+video;entry_s;exit_s;scope;source;noise;level;feather_px;clean_s;region;align
+v01.avi;16;39;full;frame;gaussian;2.0;0;3;;no
+v02.avi;22;54;full;loop;none;0;0;3;;no
+v03.avi;21;31;region;frame;poisson;1.0;25;3;;no
+v04.avi;22;39;region;loop;gaussian;3.0;0;3;;no
+v05.avi;20;31;full;frame;real;1.0;0;3;;no
+v06.avi;23;31;region;frame;gaussian;1.5;15;3;;no
+v07.mp4;11;25;full;frame;poisson;1.5;0;3;;yes
+v10.mp4;13;25;full;frame;poisson;2.0;0;3;;yes
+v11.mp4;12;28;full;frame;real;1.2;0;3;;yes
+v12.mp4;9;18;full;loop;gaussian;2.5;0;3;;yes
+v14.mp4;14;22;full;frame;gaussian;1.0;0;3;;yes
+v16.mp4;16;35;full;frame;none;0;0;3;;no
+v17.mp4;19;90;full;loop;poisson;1.2;0;3;;no
+v18.mp4;20;30;region;frame;real;1.0;15;3;;no
+v20.mp4;10.9;14.4;full;frame;poisson;0.8;0;3;;no
+v21.mp4;11.4;15.4;region;frame;gaussian;2.5;20;3;0 340 1080 1580;no
+v22.mp4;11.4;15.4;region;loop;none;0;10;3;0 240 1080 1300;no
+v23.mp4;11.7;18.5;region;frame;none;0;10;3;0 360 1080 1500;no
+v24.mp4;11.0;20.1;full;frame;real;0.9;0;3;;no
+v26.mp4;11.9;48.8;full;loop;poisson;0.7;0;3;;no
+v27.mp4;14.2;24.0;region;loop;none;0;25;9;0 160 1080 1760;no
+v28.mp4;11.5;23.0;region;frame;real;1.1;20;6;;no
+v30.mp4;31.6;42.0;full;loop;gaussian;1.5;0;3;;no
+v32.mp4;9.4;26.2;full;frame;real;1.3;0;3;;no
+v34.mp4;12.4;19.8;region;frame;poisson;1.2;15;3;;no
+v35.mp4;12.7;19.8;region;frame;none;0;20;3;100 340 980 1580;no

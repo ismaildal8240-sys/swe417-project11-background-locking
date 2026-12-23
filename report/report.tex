@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,booktabs,graphicx,caption,enumitem,titlesec,xcolor}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\chapter}{\normalfont\LARGE\bfseries}{\thechapter}{0.8em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\graphicspath{{figures/}}
+\hyphenpenalty=600 \emergencystretch=2em
+\begin{document}
+
+\begin{titlepage}\centering
+\vspace*{3cm}
+{\large SWE 417 -- Project 11\\[6pt] Design and Final Report\par}\vspace{2cm}
+{\LARGE\bfseries CCTV Alteration via Background-Locking\\[6pt] for Commercial Property Theft\par}\vspace{8pt}
+{\large Dataset and Detection\par}\vspace{2.5cm}
+{\large Asma Abdijebar Ali\\ Nursima Örgen\\ Zehranur Saraç\\ Yüksel Mert Kırdar\\ İsmail Dal\par}
+\vfill{\large December 2026\par}
+\end{titlepage}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+In a background-locking attack, the part of a surveillance video in which a person is visible is covered with footage of the same scene while it was empty. Artificial noise is often added so that the frozen picture looks like a live camera. We study how to detect this manipulation, not the crime itself.
+
+We built a dataset of 26 authentic videos, 26 forged versions and 26 pixel-accurate mask videos. The forgeries vary in scope (full frame or region), cover (one frozen frame or a repeated clip) and noise (none, Gaussian, Poisson-like or real sensor noise).
+
+We propose a detector that searches for one uninterrupted time interval in which grain, repetition, brightness and H.264 signals differ most from the rest of the video. A verification step then checks whether the interval begins and ends abruptly, as a pasted segment does. All parameters were chosen on six videos. On the other 20 videos the method reaches a frame-level F1 of 0.933, compared with 0.662 for the best of three baselines from the literature. It wrongly reports 2 of 20 authentic videos and misses 2 of 20 forged videos.
+
+\tableofcontents
+
+\chapter{Introduction}
+Security cameras are usually fixed, and most of the time they show an empty scene. This makes them easy to manipulate. To hide a theft, an attacker can take a picture of the empty room and place it over the minutes in which the thief is visible. The result shows a room in which nothing happens.
+
+A plain frozen picture has no sensor noise, so an attacker may add noise, or repeat a short empty clip that contains the real noise of the camera. These versions are hard to notice by eye.
+
+The project has two parts: creating a labelled dataset of such forgeries, and detecting them automatically. Our contributions are:
+\begin{itemize}
+\item a dataset of 26 video triples (authentic, forged, mask) with five kinds of forgery;
+\item four detectors, one for each trace: grain discontinuity, macroblock compression, light change and noise repetition;
+\item a new way to combine them, based on the best single interval instead of a decision for every frame;
+\item a comparison with three published methods, including a test on videos that were not manipulated.
+\end{itemize}
+
+\chapter{Related Work}
+\textbf{Frame duplication.} Wang and Farid \cite{wangfarid} divide a video into short overlapping sub-sequences and describe each one by the correlations between its frames (temporal) and between the blocks of a frame (spatial). Two sub-sequences with almost equal descriptions are reported as copies. Sub-sequences in which nothing changes are skipped, because a static scene looks like a copy of itself.
+
+\textbf{Noise residue.} Hsu et al.\ \cite{hsu} remove the image content with a wavelet filter and correlate the remaining noise of each block with the same block of the previous frame. A forged region changes this correlation. The blocks are separated into two classes with a Gaussian mixture model.
+
+\textbf{Consistency between frames.} In an untouched video, the correlation between neighbouring frames changes smoothly. Inserted or deleted frames cause outliers. Huang et al.\ \cite{huang} describe each frame by its gray values, compute the correlation between neighbouring frames, and apply the Chebyshev inequality twice to the differences of these correlations. The outliers show where the video was tampered with. Wang et al.\ \cite{wang2014} use the same differences for another purpose: a support vector machine decides whether a whole video is forged, but not where. Zhang et al.\ \cite{zhang} use local binary patterns in place of gray values.
+
+These methods were designed for copied frames, inpainted regions, or inserted and deleted frames. In our case a static scene is replaced by another static view of the same scene, which weakens the cues they rely on.
+
+\chapter{Dataset}
+\section{Authentic videos}
+The dataset has 26 authentic videos from four sources:
+\begin{itemize}
+\item \textbf{MEVA} \cite{meva} (v01--v06): real surveillance cameras, licence CC BY 4.0. The clips were cut without re-encoding.
+\item \textbf{CITIC-MTMC} \cite{citic} (v16--v18): real surveillance cameras, licence CC BY-NC-SA 4.0.
+\item \textbf{Our recordings, Realme phone} (v07, v10--v12, v14).
+\item \textbf{Our recordings, iPhone} (v20--v24, v26--v28, v30, v32, v34, v35). The sound was removed without re-encoding the picture.
+\end{itemize}
+Every video has at least 512$\times$512 pixels and lasts at least 15 s. One or more people enter an empty scene and leave it again. Some places appear more than once, but every video is a separate recording of a separate event. The phone videos were recorded in homes and dormitory buildings, not in shops or warehouses.
+
+\section{Creating the forgeries}
+Our script \texttt{forge.py} uses classical image processing and no AI model. The forged interval starts about 1 s before the person enters and ends about 1 s after the person leaves. Inside it, each frame $I_t$ is replaced by
+\begin{equation}
+F_t = \alpha\,(C_t + n_t) + (1-\alpha)\,I_t ,
+\end{equation}
+where $C_t$ is the empty scene, $n_t$ the added noise and $\alpha$ the region mask, blurred at its edge by the feather width.
+\begin{itemize}
+\item \textbf{Scope.} The whole frame, or only the rectangle through which the person moves. The rectangle is found by background differencing. For five videos in which this rectangle was too large for the automatic rule, we set it by hand.
+\item \textbf{Cover.} One frozen frame, or an empty clip of 1.5 s that is repeated.
+\item \textbf{Noise.} None; Gaussian noise; Poisson-like noise, whose standard deviation grows with the square root of brightness; or real sensor noise. Real noise is the difference between 1 s of empty frames and their average, and it is repeated every second.
+\end{itemize}
+Five phone videos in which the camera moved slightly were aligned, so that the frozen image matches the frames before and after the forged part.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig_example}\caption{The same moment in the authentic video, the forged video and the mask. Videos from MEVA \cite{meva}, CC BY 4.0.}\label{fig:example}\end{figure}
+Figure~\ref{fig:example} shows two examples.
+
+\section{Masks and checks}
+Each forged video has a lossless mask video: 255 for forged pixels and 0 for authentic pixels. The masks are exact because we created the forgeries ourselves. A checking script confirmed for all 26 videos that the frame counts and resolutions match, the masks are binary, the labels agree with the masks, the forged part lasts at least 5 s, and nothing changed outside it except for compression. All authentic files and all combinations of settings are different. Appendix~\ref{app:data} lists every video.
+
+\chapter{Proposed Method}
+\section{Signals}
+All signals are computed once per frame on the gray image at half resolution.
+
+\textbf{Method 1: grain.} Let $N_{t,b}$ be the mean absolute difference between frames $t$ and $t-1$ in the 16$\times$16 block $b$, with differences clipped at 20. A frozen block with added noise has a different level from the live camera. As a detector of its own, Method 1 averages $N$ over 15 frames and uses
+\begin{equation}
+A_{t,b}=\left|\log\frac{N_{t,b}+0.05}{\operatorname{med}_t N_{t,b}+0.05}\right| .
+\end{equation}
+The frame score is the mean of the largest 10\,\% of the blocks. Otsu's method splits the frames into two groups, which must be at least three robust standard deviations apart.
+
+\textbf{Repetition.} Real sensor noise never repeats, but the noise of a looped clip does. We sample 512 pixels in each of 96 cells and subtract their moving average over 2 s. What remains, $r_t$, is mostly noise. For every lag $L$ between 0.4 and 2.5 s we compute the normalised correlation of $r_t$ and $r_{t-L}$, average it over 0.5 s, and keep the best lag. The period is searched, not given to the method. Looking both backwards and forwards also covers the first cycle of a loop.
+
+\textbf{Method 3: light.} The mean brightness of a block jumps when the pasted segment begins and ends. The jump signal is the difference between the mean of the next 0.3 s and the mean of the previous 0.3 s, relative to the usual change of that block. As a detector of its own, Method 3 reports the interval between the two strongest jumps.
+
+\textbf{Method 2: codec.} From the H.264 stream we read the size of each frame, the number of motion vectors, the share of the area with zero motion, and the mean motion. Each value is compared with frames of the same type (P or B). The decoder does not mark skipped blocks separately; they appear as 16$\times$16 blocks with zero motion, so we use the share of zero motion instead.
+
+\section{Interval search}
+A background-locked segment is one uninterrupted interval. We therefore do not decide frame by frame. We test every interval $[a,b)$ of at least 3 s and ask how well ``inside versus outside'' explains each signal. For a signal $x$ with mean zero over $n$ time steps, the explained share of the variance is
+\begin{equation}
+R^2_x(a,b)=\frac{n}{(b-a)\,(n-b+a)}\cdot\frac{\big(\sum_{t=a}^{b-1}x_t\big)^2}{\sum_{t}x_t^2}\;\in[0,1].
+\end{equation}
+This has two advantages. It works whether the forged part is noisier or quieter than normal, and it does not need to know which level is normal. The second point matters when more than half of the video is forged, because the median then describes the forgery.
+
+The signals are averaged over 1 s and sampled ten times per second before the search. The evidence for an interval is
+\begin{equation}
+E(a,b)=\sum_{g}\overline{R^2_g}(a,b)+\tfrac12\,(J_a+J_b)-3\,S(a,b).
+\end{equation}
+Here $g$ runs over repetition, grain, light level and codec. $\overline{R^2_g}$ is the mean over the 20\,\% most affected cells, or over all four codec signals. Repetition counts only if it is higher inside. $J\in[0,1]$ is the strength of the light jump at each end.
+
+$S\in[0,1]$ is a \emph{stillness} penalty. A frozen scene contains no motion, while a person walking through an authentic video changes the brightness all the time. $S$ grows when the blocks with the largest grain change vary more inside the interval than outside. All groups have the same weight. The score of a frame is the best evidence of an interval that contains it, minus the best evidence of an interval that does not.
+
+\section{Verification}
+The search always returns some interval, even for an authentic video. A second step decides whether to report it. A pasted segment begins in a single frame, but a person enters gradually. For each end we divide the brightness change of one frame step by the largest change in the 0.3 s around it, which gives $q_a$ and $q_b$. The interval is reported if
+\begin{equation}
+V=E(a,b)+\log_2\min(q_a,q_b)>3 .
+\end{equation}
+
+\chapter{Experiments}
+\section{Protocol}
+\textbf{Data split.} Every parameter, including those of the baselines, was chosen on v01--v06. The other 20 videos form the test set. They come from different cameras and places. The complete evaluation was run once after all parameters were fixed, and nothing was changed afterwards. One exception must be mentioned: the results of Method 1 on eight test videos were known from an earlier stage of the project. Method 1 was not changed after that.
+
+\textbf{Measures.} We report precision, recall and F1 over all frames, the mean F1 per video, and the mean area under the ROC curve (AUC). We also run every method on the 26 authentic videos and count how many contain a false alarm. ``Every frame forged'' is a reference that marks everything; a useful method must beat it.
+
+\textbf{Baselines.} We reimplemented the three baselines, with these changes:
+\begin{itemize}
+\item \emph{Wang and Farid}: only the three most similar partners of each sub-sequence are checked. Besides the published thresholds we test a tuned version without the rule that skips static scenes.
+\item \emph{Hsu et al.}: half resolution, and a frame is forged if more than 10\,\% of its blocks are forged. The paper classifies blocks only.
+\item \emph{Huang et al.}: we could not obtain the full text of the original paper and followed the description in Section 2 of \cite{wang2014}. It does not give the constant of the Chebyshev bound, so we chose it on the tuning videos ($k=3$). The correlations are computed at half resolution. We report the segment between the two strongest outliers as forged; the described method reports only the outliers.
+\end{itemize}
+
+\section{Results}
+\begin{table}[htbp]\centering\small\caption{Results on the 20 test videos. The last column counts authentic videos with at least one frame reported as forged.}\label{tab:test}\input{tab_test}\end{table}
+
+Table~\ref{tab:test} and Figure~\ref{fig:methods} show the results on the test set. The proposed method reaches an F1 of 0.933. Two of the three baselines do not beat the reference that marks every frame. With its published settings, the method of Wang and Farid finds nothing, because it skips static scenes on purpose and all our cameras are fixed.
+
+Verification hardly changes the F1 (0.941 without it, 0.933 with it), but it reduces the authentic videos with a false alarm from 20 to 2.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.7\linewidth]{fig_methods}\caption{Frame-level F1 on the test videos.}\label{fig:methods}\end{figure}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.75\linewidth]{fig_types}\caption{Mean F1 per test video for each kind of forgery. Some groups are small.}\label{fig:types}\end{figure}
+
+Figure~\ref{fig:types} shows that the single methods complement each other. Grain works well on frozen frames with synthetic or no noise, but poorly when the noise is real or looped. Repetition finds loops and repeated real noise, but not a frozen frame with fresh synthetic noise. Figure~\ref{fig:signals} shows this on four videos.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig_signals}\caption{Signals of four test videos.}\label{fig:signals}\end{figure}
+
+Of the 18 forged test videos that were reported, 17 have an F1 above 0.93. For these 17 videos the median error of the start and end times is 0.06 s, and the largest error is 3.0 s (start of v17). Appendix~\ref{app:videos} lists all test videos.
+
+\section{Errors}
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{fig_verdicts}\caption{Verdict score of the forged and the authentic version of every video.}\label{fig:verdicts}\end{figure}
+
+\begin{itemize}
+\item \textbf{Missed: v22 and v27.} Both are loops without added noise. The repetition signal is clear, but the other signals hardly change, so the total stays below the threshold. The repetition detector alone finds both, with a mean F1 of 0.97.
+\item \textbf{Too long: v18.} The forged region covers only 6\,\% of the frame. The method reports 0.8--31.1 s instead of 19--31 s.
+\item \textbf{False alarms: the authentic versions of v12 and v18.} In v18 both versions are reported.
+\end{itemize}
+
+\section{Ablation}
+\begin{table}[htbp]\centering\small\caption{Interval search with one signal removed, without verification.}\label{tab:ablation}\input{tab_ablation}\end{table}
+Table~\ref{tab:ablation} shows that repetition is the most important signal on the test set. Without the light level or the stillness penalty, the test result is slightly better. We did not remove them, because choosing the version that is best on the test set would make the result unfair. On the tuning videos these versions were not clearly better.
+
+\chapter{Discussion and Limitations}
+\begin{itemize}
+\item \textbf{One interval.} The method assumes that at most one part of the video is forged. This fits our dataset and the scenario, but not every attack.
+\item \textbf{Known kind of attack.} We designed the signals for background-locking and created the forgeries ourselves. Another attacker may leave other traces.
+\item \textbf{Loop length.} All our loops last 1.5 s and all repeated real noise lasts 1 s. The method searches from 0.4 to 2.5 s; longer loops would not be found by the repetition signal.
+\item \textbf{Compression.} The forged videos were encoded again and the authentic ones were not. Inside a forged video this gives no advantage, because all its frames were encoded in the same way. The comparison between forged and authentic versions may be affected.
+\item \textbf{Size.} Twenty test videos are few, and some share a location. The numbers for single kinds of forgery are based on two to six videos.
+\item \textbf{HDR.} v22--v24 were recorded in HDR. Their forged versions have 8 bits, and bright areas are clipped.
+\end{itemize}
+
+\chapter{Conclusion}
+Background-locking leaves traces, but no single trace is present in every version of the attack. Added noise changes the grain level, real or looped noise repeats, and the pasted segment begins and ends abruptly. By searching for the one interval that explains all signals best, the proposed method finds the forged part in most test videos with an error well below one second, and it clearly outperforms three baselines.
+
+The next steps are to accept an interval when repetition alone is very strong, to allow more than one forged interval, and to test on longer videos from more cameras.
+
+\section*{Use of AI tools}
+We used an AI assistant (Claude) to help write and debug the code, to run the experiments and to draft this report. The dataset was forged with classical image processing; no AI model generates or changes the videos, and the detector contains no pre-trained model.
+
+\begin{thebibliography}{9}
+\bibitem{wangfarid} W. Wang and H. Farid, ``Exposing digital forgeries in video by detecting duplication,'' in \emph{Proc. 9th ACM Workshop on Multimedia and Security (MM\&Sec)}, Dallas, 2007. doi:10.1145/1288869.1288876
+\bibitem{hsu} C.-C. Hsu, T.-Y. Hung, C.-W. Lin and C.-T. Hsu, ``Video forgery detection using correlation of noise residue,'' in \emph{Proc. IEEE 10th Workshop on Multimedia Signal Processing}, 2008, pp. 170--174. doi:10.1109/MMSP.2008.4665069
+\bibitem{huang} T. Huang, Z. Chen, L. Su, et al., ``Digital video forgeries detection based on content continuity,'' \emph{Journal of Nanjing University (Natural Science)}, vol. 47, no. 5, pp. 493--503, 2011 (in Chinese).
+\bibitem{wang2014} Q. Wang, Z. Li, Z. Zhang and Q. Ma, ``Video inter-frame forgery identification based on consistency of correlation coefficients of gray values,'' \emph{Journal of Computer and Communications}, vol. 2, no. 4, pp. 51--57, 2014. doi:10.4236/jcc.2014.24008
+\bibitem{zhang} Z. Zhang, J. Hou, Q. Ma and Z. Li, ``Efficient video frame insertion and deletion detection based on inconsistency of correlations between local binary pattern coded frames,'' \emph{Security and Communication Networks}, vol. 8, no. 2, pp. 311--320, 2015. doi:10.1002/sec.981
+\bibitem{meva} K. Corona, K. Osterdahl, R. Collins and A. Hoogs, ``MEVA: A large-scale multiview, multimodal video dataset for activity detection,'' in \emph{Proc. IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)}, 2021, pp. 1060--1068. doi:10.1109/WACV48630.2021.00110
+\bibitem{citic} Á. Carro-Lagoa, V. Barral, M. González-López, C. J. Escudero and L. Castedo, ``Multicamera edge-computing system for persons indoor location and tracking,'' \emph{Internet of Things}, vol. 24, 100940, 2023. Dataset doi:10.5281/zenodo.17512043
+\end{thebibliography}
+
+\appendix
+\chapter{Dataset Table}\label{app:data}
+Feather width is in pixels. Real noise is scaled by the given factor.
+\begin{table}[htbp]\centering\caption{All 26 videos. v01--v06 are the tuning set.}\resizebox{\linewidth}{!}{\input{tab_dataset}}\end{table}
+
+\chapter{Results per Video}\label{app:videos}
+\begin{table}[htbp]\centering\small\caption{Proposed method on every test video. The threshold of the verdict is 3.}\input{tab_videos}\end{table}
+\begin{table}[htbp]\centering\small\caption{Results on the six tuning videos. These numbers are optimistic, because the parameters were chosen here.}\input{tab_dev}\end{table}
+\end{document}
